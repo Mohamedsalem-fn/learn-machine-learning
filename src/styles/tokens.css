@@ -1,0 +1,172 @@
+/*
+ * -------------------------------------------------------------------------------
+ * Author: Mohamed Salem (Expert AI Engineer & Automation Architect)
+ * Focus: AI Engineering | Automation | LLMs | Agentic Systems | MLOps
+ * Copyright (c) 2026. All Rights Reserved.
+ * -------------------------------------------------------------------------------
+ */
+
+:root {
+  --bg: #f8f1e6;
+  --bg-deep: #f2e8da;
+  --card: #fffbf6;
+  --card-soft: #fffbf5f2;
+  --panel: #fbf6eeb8;
+  --code-bg: #fffcf8;
+  --line: #e5d8c5;
+  --line-strong: #d6c6af;
+  --line-soft: #efe6d8;
+
+  --navy: #0f2239;
+  --navy-2: #1b2c44;
+  --ink: #5b6168;
+  --muted: #6e7277;
+  --faint: #a49a8c;
+
+  --accent: #f86b1d;
+  --accent-deep: #dc5812;
+  --accent-soft: #fdecdd;
+  --green: #27a689;
+  --blue: #3d6fc4;
+  --purple: #8a63c9;
+  --red: #d64a3a;
+  --yellow: #f0a53a;
+
+  --track: #e9dfd1;
+  --kw: #2c5f9e;
+  --fn: #dc6a2a;
+  --num: #3a6aa6;
+  --str: #3b9450;
+  --gutter: #aea79e;
+  --shadow: 0 10px 26px -20px #6e4e2673;
+
+  --sans: "Manrope", "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease-base: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #181818;
+  --bg-deep: #131209;
+  --card: #1f1f1f;
+  --card-soft: #1f1f1ff5;
+  --panel: #272727eb;
+  --code-bg: #181818;
+  --line: #313131;
+  --line-strong: #464646;
+  --line-soft: #272727;
+
+  --navy: #f5f5f4;
+  --navy-2: #e4e4e7;
+  --ink: #c4c7ce;
+  --muted: #9ca3af;
+  --faint: #787c84;
+
+  --accent: #f86b1d;
+  --accent-deep: #fb923c;
+  --accent-soft: #2e1d12;
+  --green: #2fc4a2;
+  --blue: #6b9bff;
+  --purple: #a78bfa;
+  --red: #f87171;
+  --yellow: #fbbf24;
+
+  --track: #272727;
+  --kw: #7aa7ff;
+  --fn: #fb923c;
+  --num: #93c5fd;
+  --str: #6ee7b7;
+  --gutter: #6b7280;
+  --shadow: 0 12px 28px -18px #000000cc;
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+svg {
+  display: block;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -48px;
+  left: 16px;
+  z-index: 2000;
+  background: var(--navy);
+  color: var(--bg);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.2s var(--ease-base);
+}
+
+.skip-link:focus {
+  top: 12px;
+}

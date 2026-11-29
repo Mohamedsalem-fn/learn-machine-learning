@@ -1,0 +1,438 @@
+<!doctype html>
+<!--
+  -------------------------------------------------------------------------------
+  Author: Mohamed Salem (Expert AI Engineer & Automation Architect)
+  Focus: AI Engineering | Automation | LLMs | Agentic Systems | MLOps
+  Copyright (c) 2026. All Rights Reserved.
+  -------------------------------------------------------------------------------
+-->
+<html lang="en" class="is-loading">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Learn Machine Learning — Interactive 3D Visual &amp; Mathematical Lab</title>
+    <meta
+      name="description"
+      content="Master Machine Learning in interactive 3D: explore tensors, gradient descent, SVMs, K-Means, PCA, Ridge regularization, neural networks, CNNs, word embeddings, and Transformer attention with real math and runnable Python."
+    />
+    <meta name="author" content="Mohamed Salem" />
+    <meta name="theme-color" content="#f8f1e6" />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Learn Machine Learning — Interactive 3D Lab" />
+    <meta
+      property="og:description"
+      content="16 interactive 3D Machine Learning lessons with real mathematical solvers, live training curves, and bidirectional Python code."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2239'/%3E%3Cpath d='M16 42L32 14l16 28H16z' fill='none' stroke='%23f86b1d' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='14' r='4.5' fill='%23fffbf6'/%3E%3Ccircle cx='16' cy='42' r='4.5' fill='%2327a689'/%3E%3Ccircle cx='48' cy='42' r='4.5' fill='%233d6fc4'/%3E%3Ccircle cx='32' cy='33' r='4' fill='%23f86b1d'/%3E%3C/svg%3E"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": ["WebApplication", "LearningResource"],
+        "name": "Learn Machine Learning",
+        "description": "Interactive 3D Machine Learning Explorer with real mathematical solvers, live epoch curves, and runnable Python lab across 16 lessons.",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any (WebGL)",
+        "inLanguage": ["en", "ar"],
+        "isAccessibleForFree": true,
+        "author": {
+          "@type": "Person",
+          "name": "Mohamed Salem"
+        },
+        "teaches": [
+          "Data, Features & Weights",
+          "Linear Regression & MSE",
+          "Loss Landscapes & Gradient Descent",
+          "Logistic Regression & Sigmoid",
+          "K-Nearest Neighbors",
+          "Decision Trees & Gini Splits",
+          "Random Forests & Bagging",
+          "Support Vector Machines & Kernel Trick",
+          "K-Means Clustering",
+          "Principal Component Analysis",
+          "Overfitting & Ridge Regularization",
+          "Confusion Matrix & ROC Threshold",
+          "Neural Networks & Backpropagation",
+          "Convolutional Neural Networks",
+          "Embeddings & Vector Arithmetic",
+          "Self-Attention & Transformers"
+        ]
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (() => {
+        const d = document.documentElement;
+        try {
+          const savedTheme = localStorage.getItem('learn-ml:theme');
+          if (savedTheme === 'dark' || savedTheme === 'light') {
+            d.dataset.theme = savedTheme;
+          } else if (matchMedia('(prefers-color-scheme: dark)').matches) {
+            d.dataset.theme = 'dark';
+          }
+          const savedLang = localStorage.getItem('learn-ml:lang');
+          if (savedLang === 'ar') {
+            d.lang = 'ar';
+            d.classList.add('is-rtl');
+          }
+        } catch {}
+
+        function applyFit() {
+          const vw = d.clientWidth || innerWidth;
+          const vh = d.clientHeight || innerHeight;
+          let s = Math.min(vw / 1672, vh / 941);
+          if (s < 0.8) s = Math.min(vw / 1280, vh / 941, 0.8);
+          const isCompact = s < 0.62 || vw / vh < 0.95;
+          d.classList.toggle('compact', isCompact);
+          d.style.setProperty('--art-scale', isCompact ? '1' : String(s));
+          d.style.setProperty('--art-left', isCompact ? '0px' : `${Math.round((vw - 1672 * s) / 2)}px`);
+          d.style.setProperty('--art-top', isCompact ? '0px' : `${Math.round((vh - 941 * s) / 2)}px`);
+        }
+        applyFit();
+        window.__applyArtboardFit = applyFit;
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#stage">Skip to 3D stage</a>
+
+    <div class="loader" id="loader" role="status" aria-live="polite">
+      <div class="loader-inner">
+        <svg class="loader-logo" viewBox="0 0 88 70" aria-hidden="true">
+          <path d="M18 52 L44 12 L70 52 Z" fill="none" stroke="var(--navy)" stroke-width="3.2" stroke-linejoin="round" />
+          <path d="M44 12 L44 38 M18 52 L44 38 M70 52 L44 38" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" />
+          <circle cx="44" cy="12" r="5" fill="var(--accent)" />
+          <circle cx="18" cy="52" r="5" fill="var(--green)" />
+          <circle cx="70" cy="52" r="5" fill="var(--blue)" />
+          <circle cx="44" cy="38" r="5.5" fill="var(--navy)" />
+        </svg>
+        <p class="loader-title">Learn <span>Machine Learning</span></p>
+        <div class="loader-track" aria-hidden="true">
+          <span class="loader-fill"></span>
+          <span class="loader-shine"></span>
+        </div>
+        <p class="loader-step" data-i18n="loaderInit">Initializing 3D Lab</p>
+        <noscript>
+          <div class="noscript">
+            <p>Interactive 3D Machine Learning Explorer with 16 lessons. Enable JavaScript and WebGL to run simulations.</p>
+          </div>
+        </noscript>
+      </div>
+    </div>
+
+    <div id="app" class="artboard" inert>
+      <!-- Subtle architectural tensor lines in background -->
+      <svg class="scenery" viewBox="0 0 1672 941" aria-hidden="true">
+        <path class="frame" d="M126 112 H1148 M126 792 H1148 M126 112 V792 M1148 112 V792" />
+        <g class="teal-soft">
+          <path d="M150 96 q28 -18 56 0 t56 0" />
+          <path d="M980 86 l22 -14 l22 14 l22 -14" />
+        </g>
+        <g class="orange">
+          <circle cx="1095" cy="78" r="7" />
+          <path d="M1070 84 q25 -24 50 0" />
+        </g>
+        <g class="dots">
+          <circle cx="132" cy="340" r="2.5" /><circle cx="132" cy="356" r="2.5" /><circle cx="132" cy="372" r="2.5" />
+          <circle cx="148" cy="340" r="2.5" /><circle cx="148" cy="356" r="2.5" /><circle cx="148" cy="372" r="2.5" />
+        </g>
+      </svg>
+
+      <!-- Left Navigation Rail -->
+      <nav class="sidebar" aria-label="Main navigation">
+        <ul class="side-nav">
+          <li class="is-active">
+            <a href="#" data-nav="home" title="Home" aria-label="Home">
+              <svg viewBox="0 0 32 32" class="fill" aria-hidden="true">
+                <path d="M16 4.2 3.6 15.1c-.7.6-.3 1.7.6 1.7H6v9.4c0 1 .8 1.8 1.8 1.8h5.4v-7.3h5.6V28h5.4c1 0 1.8-.8 1.8-1.8v-9.4h1.8c.9 0 1.3-1.1.6-1.7z" />
+              </svg>
+              <span class="side-label" data-i18n="navHome">Home</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" data-nav="lessons" title="Lessons" aria-label="Lessons">
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M16 9.2C13.4 7.3 9.6 6.6 5 6.8v17.6c4.6-.2 8.4.5 11 2.4 2.6-1.9 6.4-2.6 11-2.4V6.8c-4.6-.2-8.4.5-11 2.4zM16 9.2v17.6" />
+                <path d="M3 9.4v17.4c5-.4 9.6.2 13 2.2 3.4-2 8-2.6 13-2.2V9.4" />
+              </svg>
+              <span class="side-label" data-i18n="navLessons">Lessons</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" data-nav="concepts" title="Concepts" aria-label="Concepts">
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <rect x="6" y="6" width="8" height="8" rx="2" />
+                <rect x="18" y="6" width="8" height="8" rx="2" />
+                <rect x="6" y="18" width="8" height="8" rx="2" />
+                <circle cx="22" cy="22" r="4" />
+              </svg>
+              <span class="side-label" data-i18n="navConcepts">Concepts</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" data-nav="reference" title="Reference" aria-label="Reference">
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M8.5 3.8h10.2l6 6v17a1.5 1.5 0 0 1-1.5 1.5H8.5A1.5 1.5 0 0 1 7 26.8V5.3a1.5 1.5 0 0 1 1.5-1.5z" />
+                <path d="M18.5 4v6h6M11.2 15.5h9.6M11.2 19.4h9.6M11.2 23.3h6.4" />
+              </svg>
+              <span class="side-label" data-i18n="navReference">Reference</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" data-nav="settings" title="Settings" aria-label="Settings">
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M18.1 4.3h-4.2l-.7 3.3a9.2 9.2 0 0 0-2.5 1.4l-3.2-1.1-2.1 3.6 2.5 2.2a9.4 9.4 0 0 0 0 2.9l-2.5 2.2 2.1 3.6 3.2-1.1c.8.6 1.6 1.1 2.5 1.4l.7 3.3h4.2l.7-3.3c.9-.3 1.7-.8 2.5-1.4l3.2 1.1 2.1-3.6-2.5-2.2a9.4 9.4 0 0 0 0-2.9l2.5-2.2-2.1-3.6-3.2 1.1a9.2 9.2 0 0 0-2.5-1.4z" />
+                <circle cx="16" cy="16" r="4.2" />
+              </svg>
+              <span class="side-label" data-i18n="navSettings">Settings</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" data-nav="language" title="Language" aria-label="Language">
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <circle cx="16" cy="16" r="11.5" />
+                <path d="M4.5 16h23M6.2 10h19.6M6.2 22h19.6M16 4.5c-3.3 3.1-5 7-5 11.5s1.7 8.4 5 11.5c3.3-3.1 5-7 5-11.5s-1.7-8.4-5-11.5z" />
+              </svg>
+              <span class="side-label" data-i18n="navLanguage">Language</span>
+            </a>
+          </li>
+        </ul>
+
+        <a
+          class="credit credit-side"
+          href="https://github.com/Mohamedsalem-fn"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Mohamed Salem — Expert AI Engineer"
+        >
+          <span class="credit-text">
+            <small data-i18n="engineeredBy">Engineered by</small>
+            <b>Mohamed Salem</b>
+          </span>
+          <span class="credit-rule" aria-hidden="true"></span>
+          <svg class="credit-mark" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
+          </svg>
+        </a>
+      </nav>
+
+      <aside class="flyout" id="flyout" aria-live="polite"></aside>
+
+      <!-- Brand Header -->
+      <header class="brand">
+        <svg class="brand-logo" viewBox="0 0 88 70" aria-hidden="true">
+          <path d="M18 52 L44 12 L70 52 Z" fill="none" stroke="var(--navy)" stroke-width="3.6" stroke-linejoin="round" />
+          <path d="M44 12 L44 38 M18 52 L44 38 M70 52 L44 38" fill="none" stroke="var(--accent)" stroke-width="2.8" stroke-linecap="round" />
+          <circle cx="44" cy="12" r="5" fill="var(--accent)" />
+          <circle cx="18" cy="52" r="5" fill="var(--green)" />
+          <circle cx="70" cy="52" r="5" fill="var(--blue)" />
+          <circle cx="44" cy="38" r="5.5" fill="var(--navy)" />
+        </svg>
+        <div class="brand-text">
+          <h1>Learn <span>Machine Learning</span></h1>
+          <p>
+            <span data-i18n="subObserve">Observe</span> <i>·</i>
+            <span data-i18n="subTune">Tune</span> <i>·</i>
+            <span data-i18n="subTrain">Train</span> <i>·</i>
+            <span data-i18n="subUnderstand">Understand</span>
+          </p>
+        </div>
+      </header>
+
+      <!-- Center 3D Stage -->
+      <main class="stage" id="stage" tabindex="-1">
+        <canvas id="ml-canvas" aria-label="Interactive 3D Machine Learning scene"></canvas>
+        <svg class="leaders" id="leaders" aria-hidden="true"></svg>
+        <div class="rig" id="rig"></div>
+        <div class="tags" id="tags"></div>
+        <svg class="insp-lines" id="insp-lines" aria-hidden="true"></svg>
+        <div class="inspector" id="inspector" role="dialog" aria-label="Parameter inspector"></div>
+        <div class="tip" id="tip" aria-hidden="true"><b></b><span></span></div>
+
+        <!-- Floating Camera + Monitor + Quick Theme/Lang Controls -->
+        <div class="viewbar" id="viewbar" role="toolbar" aria-label="3D view controls">
+          <p class="view-hint" data-i18n="viewHint">Drag or WASD to pan · Q / E to rotate · Scroll to zoom</p>
+          <button type="button" data-view="left" title="Rotate left (Q)" aria-label="Rotate left">
+            <svg viewBox="0 0 24 24"><path d="M4.5 10.5A8 8 0 1 1 6 17" /><path d="M4 5v5.8h5.8" /></svg>
+          </button>
+          <button type="button" data-view="right" title="Rotate right (E)" aria-label="Rotate right">
+            <svg viewBox="0 0 24 24"><path d="M19.5 10.5A8 8 0 1 0 18 17" /><path d="M20 5v5.8h-5.8" /></svg>
+          </button>
+          <span class="viewbar-sep"></span>
+          <button type="button" data-view="out" title="Zoom out (-)" aria-label="Zoom out">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14" /></svg>
+          </button>
+          <button type="button" data-view="in" title="Zoom in (+)" aria-label="Zoom in">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+          </button>
+          <span class="viewbar-sep"></span>
+          <button
+            type="button"
+            data-view="diagram"
+            class="sch-toggle"
+            title="Toggle Live Monitor (M)"
+            aria-label="Toggle Live Monitor"
+            aria-pressed="true"
+          >
+            <svg viewBox="0 0 24 24">
+              <rect x="3.5" y="5" width="17" height="14" rx="2.5" />
+              <path d="M6.5 14l3-4 3 2.5 4.5-4.5" />
+            </svg>
+          </button>
+          <button type="button" data-view="reset" class="compass" title="Reset view (R)" aria-label="Reset view">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="8.5" />
+              <g class="compass-needle">
+                <path d="M12 5.2 14.2 12h-4.4z" class="fill" />
+                <path d="M12 18.8 9.8 12h4.4z" />
+              </g>
+            </svg>
+          </button>
+          <span class="viewbar-sep"></span>
+          <button type="button" data-quick="theme" class="quick-pill" id="quick-theme-btn" title="Toggle Light / Dark theme" aria-label="Toggle theme">
+            <svg viewBox="0 0 24 24" class="theme-icon-sun"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
+            <svg viewBox="0 0 24 24" class="theme-icon-moon"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" /></svg>
+          </button>
+          <button type="button" data-quick="lang" class="quick-pill quick-lang" id="quick-lang-btn" title="Switch English / العربية" aria-label="Switch language">
+            <span>AR</span>
+          </button>
+        </div>
+
+        <!-- Floating Draggable & Resizable Live Loss & Architecture Monitor -->
+        <section class="schematic-card" id="diagram-card" aria-label="Live Loss and Architecture Monitor">
+          <header class="sch-head">
+            <button class="sch-grip" type="button" title="Drag to resize" aria-label="Resize monitor">
+              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6.5 6.5 1.5M1.5 10.5 10.5 1.5" /></svg>
+            </button>
+            <h2 data-i18n="monitorTitle">Loss &amp; Graph</h2>
+            <span class="sch-badge" id="diagram-metric">Ready</span>
+            <button class="sch-close" type="button" title="Hide monitor" aria-label="Hide monitor">
+              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" /></svg>
+            </button>
+          </header>
+          <div class="sch-view" id="diagram-view"></div>
+          <div class="sch-notes" id="diagram-notes"></div>
+        </section>
+      </main>
+
+      <!-- Top-Right Progress & Live Telemetry Status -->
+      <section class="status" aria-label="Course progress and live metric">
+        <div class="progress-card">
+          <svg viewBox="0 0 40 40" class="progress-icon" aria-hidden="true">
+            <path d="M20 10.6c-3.3-2.4-8.2-3.2-14-3v21.2c5.8-.2 10.7.6 14 3 3.3-2.4 8.2-3.2 14-3V7.6c-5.8-.2-10.7.6-14 3zM20 10.6v21.2" />
+            <path d="M3 11v21c6.3-.5 12.6.2 17 2.6 4.4-2.4 10.7-3.1 17-2.6V11" />
+          </svg>
+          <div class="progress-body">
+            <span class="progress-label" id="track-label">Foundations</span>
+            <div class="progress-row">
+              <span class="progress-track" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0">
+                <span class="progress-fill" id="progress-fill"></span>
+              </span>
+              <span class="progress-count" id="progress-count">0/16</span>
+            </div>
+          </div>
+        </div>
+        <div class="telemetry-box" id="telemetry-box">
+          <span class="telemetry-kicker" id="telemetry-label" data-i18n="statusLabel">SOLVER</span>
+          <strong class="telemetry-val" id="telemetry-val">IDLE</strong>
+        </div>
+      </section>
+
+      <!-- Right Lesson Information Panel (4 Tabs) -->
+      <section class="info-card" aria-label="Lesson information">
+        <div class="tabs" role="tablist" aria-label="Lesson sections">
+          <button role="tab" aria-selected="true" class="is-active" data-tab="overview" data-i18n="tabOverview">Overview</button>
+          <button role="tab" aria-selected="false" data-tab="tensors" data-i18n="tabTensors">Math &amp; Tensors</button>
+          <button role="tab" aria-selected="false" data-tab="steps" data-i18n="tabSteps">How It Works</button>
+          <button role="tab" aria-selected="false" data-tab="specs" data-i18n="tabSpecs">Hyperparams</button>
+        </div>
+        <div class="info-body" role="tabpanel">
+          <button class="expand" id="info-expand" aria-label="Expand panel" title="Expand panel">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5" />
+              <circle cx="12" cy="12" r="1.3" class="fill" />
+            </svg>
+          </button>
+          <div class="info-content" id="info-content"></div>
+        </div>
+      </section>
+
+      <!-- Right Python Lab + Training Console -->
+      <section class="code-card" aria-label="Python Lab" data-state="idle">
+        <header>
+          <h2 data-i18n="pythonLab">Python Lab</h2>
+          <div class="code-actions">
+            <button class="btn-ghost btn-expand" id="code-expand" aria-label="Expand code" title="Expand code" aria-expanded="false">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5" />
+                <circle cx="12" cy="12" r="1.3" class="fill" />
+              </svg>
+            </button>
+            <button class="btn-ghost btn-copy" id="code-copy" aria-label="Copy code" title="Copy Python code">
+              <svg viewBox="0 0 24 24">
+                <rect x="8" y="8" width="11.5" height="12.5" rx="1.6" />
+                <path d="M15.5 5.2V4.8c0-.9-.7-1.6-1.6-1.6H6.1c-.9 0-1.6.7-1.6 1.6v9.6c0 .9.7 1.6 1.6 1.6h.4" />
+              </svg>
+            </button>
+            <button class="btn-run" id="btn-run" aria-label="Train & Run" title="Train &amp; Run (Space)">
+              <svg viewBox="0 0 24 24" class="icon-play"><path d="M7.5 4.8v14.4L19 12z" class="fill" /></svg>
+              <svg viewBox="0 0 24 24" class="icon-stop"><rect x="6.5" y="6.5" width="11" height="11" rx="2" class="fill" /></svg>
+            </button>
+          </div>
+        </header>
+        <div class="code-wrap">
+          <pre class="code" id="code-pre"><code id="code-body"></code></pre>
+          <div class="console" id="console">
+            <div class="console-grip" role="separator" aria-orientation="horizontal" aria-label="Resize training monitor" tabindex="-1"></div>
+            <div class="console-head">
+              <span class="console-dot"></span>
+              <span class="console-title" data-i18n="consoleTitle">Training Monitor</span>
+              <span class="console-status" id="console-status">Stopped</span>
+              <button class="console-close" id="console-close" aria-label="Stop training">
+                <svg viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17" /></svg>
+              </button>
+            </div>
+            <div class="console-lines" id="console-lines" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Horizontal Lesson Carousel -->
+      <section class="lessons" aria-label="Curriculum lessons">
+        <h2 data-i18n="lessonsHeading">Lessons</h2>
+        <button class="lesson-step prev" id="lesson-prev" type="button" aria-label="Previous lessons">
+          <svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6" /></svg>
+        </button>
+        <div class="lesson-list" id="lesson-list" role="group" aria-label="Lessons"></div>
+        <button class="lesson-step next" id="lesson-next" type="button" aria-label="Next lessons">
+          <svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg>
+        </button>
+      </section>
+
+      <!-- Compact Footer -->
+      <footer class="app-foot">
+        <a class="credit credit-row" href="https://github.com/Mohamedsalem-fn" target="_blank" rel="noopener noreferrer">
+          <span class="credit-text">
+            <small data-i18n="engineeredBy">Engineered by</small>
+            <b>Mohamed Salem · Expert AI Engineer</b>
+          </span>
+        </a>
+        <div class="foot-links">
+          <button type="button" class="foot-link" data-nav="reference" data-i18n="navReference">Shortcuts</button>
+          <button type="button" class="foot-link" data-nav="settings" data-i18n="navSettings">Settings</button>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
